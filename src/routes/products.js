@@ -17,6 +17,25 @@ router.get('/', (req, res) => {
 });
 
 // GET /api/products/:id - Get product by ID
+// GET /api/products/low-stock - Get low stock products
+router.get('/low-stock', (req, res) => {
+    try {
+        const lowStockProducts = products.filter(product => product.stock < product.minStock);
+        
+        res.status(200).json({
+            success: true,
+            data: lowStockProducts,
+            count: lowStockProducts.length
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            error: 'Failed to fetch low stock products'
+        });
+    }
+});
+
+// GET /api/products/:id - Get product by ID
 router.get('/:id', (req, res) => {
     try {
         const productId = parseInt(req.params.id);
@@ -92,22 +111,6 @@ router.post('/', (req, res) => {
     }
 });
 
-// GET /api/products/low-stock - Get low stock products
-router.get('/low-stock', (req, res) => {
-    try {
-        const lowStockProducts = products.filter(product => product.stock < product.minStock);
-        
-        res.status(200).json({
-            success: true,
-            data: lowStockProducts,
-            count: lowStockProducts.length
-        });
-    } catch (error) {
-        res.status(500).json({
-            success: false,
-            error: 'Failed to fetch low stock products'
-        });
-    }
-});
+
 
 module.exports = router;
